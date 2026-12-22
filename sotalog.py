@@ -323,11 +323,11 @@ def setup_screen(stdscr, last_call):
 def make_fields(sess, band="40m", mode="SSB"):
     return [
         Field("CALL", "Other station", width=16, maxlen=16),
-        Field("SOTA_REF", "Other summit", width=16, maxlen=16,
-              hint="S2S only; added to comments"),
         Field("COMMENT", "Comments", width=50, maxlen=80),
         Field("TIME_ON", "Time (UTC)", width=6, maxlen=5,
               placeholder=lambda: utcnow().strftime("%H%M"), hint="blank = now"),
+        Field("SOTA_REF", "Other summit", width=16, maxlen=16,
+              hint="S2S only; added to comments"),
         Field("BAND", "Band", band, width=6, upper=False, choices=BANDS, hint="Left/Right cycles"),
         Field("MODE", "Mode", mode, width=6, choices=MODES, hint="Left/Right cycles"),
         Field("QSO_DATE", "Date", width=10, maxlen=10,
