@@ -1,0 +1,19 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments (optional convenience; the app is stdlib-only)
+.venv/
+venv/
+
+# Local logs / ADIF exports (logs live in ~/sota-logs by default)
+*.adi
+*.adi.bak
+sota-logs/
+
+# Editors / OS cruft
+.idea/
+.vscode/
+*.swp
+.DS_Store
