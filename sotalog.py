@@ -442,10 +442,17 @@ def log_screen(stdscr, sess, path, qsos, first_msg):
     status_y = top + len(fields) + 1
     stdscr.timeout(1000)  # wakes once a second so the clock placeholder ticks
 
-    def reset_form():
+    def reset_form(last_hour=None):
         for f in fields:
             if f.key not in ("BAND", "MODE"):  # band + mode stick
                 f.value = ""
+        if last_hour:  # pre-fill the hour so only minutes need typing
+            F["TIME_ON"].value = last_hour
+
+    if qsos:  # resuming or loading: carry the most recent QSO's hour over
+        last_t = max(qsos, key=qso_sort_key).get("TIME_ON", "")
+        if len(last_t) >= 2:
+            F["TIME_ON"].value = last_t[:2]
 
     while True:
         h, w = stdscr.getmaxyx()
@@ -540,7 +547,7 @@ def log_screen(stdscr, sess, path, qsos, first_msg):
                     what = f"Updated {qso['CALL']}"
                 else:
                     qsos.append(qso)
-                    reset_form()
+                    reset_form(last_hour=qso["TIME_ON"][:2])  # carry the hour over
                     what = f"Logged {qso['CALL']}"
                 qsos.sort(key=qso_sort_key)  # stable; keeps list chronological
                 werr = save(path, sess, qsos)
