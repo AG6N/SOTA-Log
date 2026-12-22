@@ -1,17 +1,15 @@
 # SOTA-Log
 
 A small console (curses) logger for [Summits On The Air](https://www.sota.org.uk/)
-activations, wrapped for easy local use. The whole app is a single Python file,
-[`sotalog.py`](sotalog.py), and it uses nothing outside the standard library
-(Python 3.8+).
-
-Upstream: <https://github.com/AG6N/SOTA-Log> (kept as the `origin` remote so you
-can pull updates — see [Updating](#updating)).
+activations. The whole app is a single Python file, [`sotalog.py`](sotalog.py),
+and it uses nothing outside the standard library (Python 3.8+).
 
 ## Features
 
 - Setup screen for station callsign, summit reference, and activation date (UTC).
 - One QSO per Enter on the logging screen; band/mode stick between QSOs.
+- The Time (UTC) field carries the hour over from the previous QSO, so only the
+  minutes need typing.
 - The ADIF file is rewritten atomically after every change, so a crash or dead
   battery never costs you the log.
 - Re-running with the same callsign/summit/date resumes the existing log.
@@ -28,15 +26,14 @@ can pull updates — see [Updating](#updating)).
 Start (or resume) an activation:
 
 ```sh
-./run.sh                 # logs to ~/sota-logs by default
-./run.sh -d /path/to/logs
-python3 sotalog.py       # equivalent, without the helper
+python3 sotalog.py                    # logs to ~/sota-logs by default
+python3 sotalog.py -d /path/to/logs
 ```
 
 Re-open a previously written log to edit it:
 
 ```sh
-./run.sh --load ~/sota-logs/W6ABC_W6-CT-001_20261222.adi
+python3 sotalog.py --load ~/sota-logs/W6ABC_W6-CT-001_20261222.adi
 ```
 
 Options:
@@ -68,24 +65,6 @@ clears a field.
 
 ## Files
 
-- `sotalog.py` — the entire application (upstream source, unmodified).
-- `run.sh` — convenience wrapper that runs `sotalog.py` with Python 3
-  (uses `.venv/` automatically if one exists).
+- `sotalog.py` — the entire application.
 - Logs themselves are written to `~/sota-logs` by default and are **not** part
   of this repo.
-
-## Updating from upstream
-
-This clone keeps `origin` pointed at the upstream repository, so pulling new
-versions is a normal git pull:
-
-```sh
-git pull origin main
-```
-
-If you have local commits (like the wrapper files in this repo) and the pull
-reports conflicts, rebase them on top:
-
-```sh
-git pull --rebase origin main
-```
